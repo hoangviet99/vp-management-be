@@ -1,0 +1,16 @@
+version: "2"
+services:
+    app:
+        container_name: vp-management-be
+        build:
+            context: .
+            dockerfile: .docker/Dockerfile-dev
+        volumes:
+            - ./:/go/src/github.com/hoangviet99/vp-management-be
+        ports:
+            - 8001:8001
+            - 5018:5018
+        security_opt:
+            - "apparmor=unconfined"
+        cap_add:
+            - SYS_PTRACE

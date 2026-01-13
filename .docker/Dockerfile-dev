@@ -1,0 +1,31 @@
+FROM golang:1.23-alpine
+
+ENV GO111MODULE=on
+ENV APP_ENV development
+ENV APP_NAME VP_PROJECT
+
+RUN apk add bash ca-certificates curl git gcc g++ libc-dev unzip autoconf automake libtool make pkgconfig vips-dev protoc protobuf-dev
+
+RUN mkdir -p /go/src/github.com/hoangviet99/vp-management-be
+
+# Install protoc
+RUN curl -OL https://github.com/protocolbuffers/protobuf/releases/download/v22.3/protoc-22.3-linux-x86_64.zip
+RUN unzip protoc-22.3-linux-x86_64.zip -d protoc2
+RUN mv protoc2/bin/* /usr/local/bin/
+RUN mv protoc2/include/* /usr/local/include/
+
+WORKDIR /go/src/github.com/hoangviet99/vp-management-be
+ADD . .
+
+#RUN git config --global url."https://hash-key:x-oauth-basic@github.com/".insteadOf "https://github.com/"
+
+#RUN go install github.com/swaggo/swag/cmd/swag@latest
+#RUN swag init ./controllers/*
+
+RUN go install github.com/githubnemo/CompileDaemon@latest
+
+ENTRYPOINT CompileDaemon -build="go build -o build/base ./main.go" -command="./build/base"
+
+# DEBUG
+#RUN go install github.com/go-delve/delve/cmd/dlv@latest
+#ENTRYPOINT CompileDaemon -build="go build -gcflags all=-N -o build/base ./main.go" -command="dlv --listen=:2348 --headless=true --api-version=2 --accept-multiclient exec ./build/base"

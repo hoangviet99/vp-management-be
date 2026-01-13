@@ -1,0 +1,14 @@
+syntax = "proto3";
+option go_package = "../mcframe";
+
+package example;
+
+service Example {
+  rpc Execute(ExecuteRequest) returns (ExecuteResponse);
+}
+
+message ExecuteRequest {
+  string param_a = 1;
+  bool param_b = 2;
+}
+message ExecuteResponse {}

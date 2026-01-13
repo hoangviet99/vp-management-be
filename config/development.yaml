@@ -1,0 +1,13 @@
+env:
+  mode: debug
+
+server:
+  port: 8001
+  grpc_port: 5018
+
+database:
+  host: db-host
+  port: 5432
+  username: postgres
+  password: db-pass
+  name: vp-project
